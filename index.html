@@ -97,6 +97,26 @@
         font-family: "Raleway", sans-serif !important;
         -webkit-font-smoothing: antialiased;
       }
+      *:focus-visible {
+        outline: 3px solid var(--color-cta-green) !important;
+        outline-offset: 2px;
+      }
+      .skip-link {
+        position: fixed;
+        top: -100px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--color-cta-green);
+        color: white !important;
+        padding: 1rem 2rem;
+        z-index: 9999;
+        font-weight: 700;
+        border-radius: 0 0 0.5rem 0.5rem;
+        transition: top 0.3s ease;
+      }
+      .skip-link:focus {
+        top: 0;
+      }
       html {
         line-height: 1.5;
         -webkit-text-size-adjust: 100%;
@@ -2283,6 +2303,7 @@
 
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MS53MLHS"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -2326,7 +2347,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <div id="page-home">
         <section id="hero" style="position: relative; overflow: hidden">
           <img
@@ -3279,19 +3300,21 @@
               <div class="w-full fade-in-on-scroll">
                 <form id="contact-form">
                   <div>
-                    <label>1. Qual serviço você precisa?</label>
-                    <div id="service-options-container">
-                      <button type="button" data-service="Vistoria de Imóvel">
-                        Vistoria de Imóvel
-                      </button>
-                      <button type="button" data-service="Laudo para Reforma">
-                        Laudo para Reforma
-                      </button>
-                      <button type="button" data-service="Perícia Judicial">
-                        Perícia Judicial
-                      </button>
-                      <button type="button" data-service="Outro">Outro</button>
-                    </div>
+                    <fieldset class="border-0 p-0 m-0">
+                      <legend class="text-white mb-2">1. Qual serviço você precisa?</legend>
+                      <div id="service-options-container">
+                        <button type="button" data-service="Vistoria de Imóvel" aria-pressed="false">
+                          Vistoria de Imóvel
+                        </button>
+                        <button type="button" data-service="Laudo para Reforma" aria-pressed="false">
+                          Laudo para Reforma
+                        </button>
+                        <button type="button" data-service="Perícia Judicial" aria-pressed="false">
+                          Perícia Judicial
+                        </button>
+                        <button type="button" data-service="Outro" aria-pressed="false">Outro</button>
+                      </div>
+                    </fieldset>
                   </div>
                   <div>
                     <label for="name-contact">2. Seu nome completo *</label>
