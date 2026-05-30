@@ -2309,7 +2309,7 @@
               <span>CONSULTORIA</span>
             </div>
           </a>
-          <nav class="hidden md:flex">
+          <nav id="main-nav" class="hidden md:flex">
             <a href="/#tecnologia">Tecnologia</a>
             <a href="/#servicos">Serviços</a>
             <a href="/#metodologia">Metodologia</a>
@@ -2317,6 +2317,16 @@
             <a href="/blog/">Blog</a>
             <a href="/#contato">Contato</a>
           </nav>
+          <button
+            id="mobile-menu-btn"
+            class="md:hidden flex items-center text-white p-2"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+            aria-controls="main-nav"
+            style="background: none; border: none; cursor: pointer;"
+          >
+            <span class="material-icons">menu</span>
+          </button>
           <div class="hidden md:flex">
             <a href="/#contato" class="cta-button track-conversion">
               CONSULTORIA TÉCNICA
@@ -2326,9 +2336,9 @@
       </div>
     </header>
 
-    <main>
+    <main style="margin-top: 5rem;">
       <div id="page-home">
-        <section id="hero" style="position: relative; overflow: hidden">
+        <section id="hero" style="position: relative; overflow: hidden; padding-top: 0; margin-top: 0;">
           <img
             src="img/hero-harpia-v2.webp"
             alt="Engenheiro Perito Estrutural realizando laudo cautelar e ensaios não destrutivos em Juiz de Fora e Barbacena"

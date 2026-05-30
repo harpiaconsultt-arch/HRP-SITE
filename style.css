@@ -171,7 +171,7 @@ header {
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 50;
+  z-index: 1000;
   transition-property: all;
   transition-duration: 300ms;
   background-color: #0f172a;
@@ -188,6 +188,7 @@ header .flex {
   justify-content: space-between;
   align-items: center;
   height: 5rem;
+  position: relative;
 }
 .logo-link {
   display: flex;
@@ -231,6 +232,25 @@ header nav a {
 }
 header nav a:hover {
   color: #fff;
+}
+
+header nav.mobile-nav-active {
+  display: flex !important;
+  flex-direction: column !important;
+  position: fixed;
+  top: 5rem;
+  left: 0;
+  width: 100%;
+  background-color: #0f172a;
+  padding: 1.5rem;
+  border-bottom: 1px solid #1e293b;
+  z-index: 10000;
+  gap: 1rem;
+}
+
+header nav.mobile-nav-active a {
+  font-size: 1.125rem;
+  padding: 0.5rem 0;
 }
 
 .btn-primary, .btn-secondary, .cta-button, .view-all-posts-btn, .google-reviews-link, .btn-whatsapp-fix {
