@@ -2283,6 +2283,7 @@
 
   </head>
   <body>
+    <a href="#main-content" class="fixed left-4 z-[10000] bg-[#10b981] text-white! px-6 py-3 font-bold transition-transform -translate-y-full focus:translate-y-0 rounded-b-lg no-underline">Pular para o conteúdo</a>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MS53MLHS"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -2326,7 +2327,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <div id="page-home">
         <section id="hero" style="position: relative; overflow: hidden">
           <img
@@ -3275,19 +3276,21 @@
               <div class="w-full fade-in-on-scroll">
                 <form id="contact-form">
                   <div>
-                    <label>1. Qual serviço você precisa?</label>
-                    <div id="service-options-container">
-                      <button type="button" data-service="Vistoria de Imóvel">
-                        Vistoria de Imóvel
-                      </button>
-                      <button type="button" data-service="Laudo para Reforma">
-                        Laudo para Reforma
-                      </button>
-                      <button type="button" data-service="Perícia Judicial">
-                        Perícia Judicial
-                      </button>
-                      <button type="button" data-service="Outro">Outro</button>
-                    </div>
+                    <fieldset class="border-0 p-0 m-0">
+                      <legend class="text-white mb-2 font-normal">1. Qual serviço você precisa?</legend>
+                      <div id="service-options-container">
+                        <button type="button" data-service="Vistoria de Imóvel" aria-pressed="false">
+                          Vistoria de Imóvel
+                        </button>
+                        <button type="button" data-service="Laudo para Reforma" aria-pressed="false">
+                          Laudo para Reforma
+                        </button>
+                        <button type="button" data-service="Perícia Judicial" aria-pressed="false">
+                          Perícia Judicial
+                        </button>
+                        <button type="button" data-service="Outro" aria-pressed="false">Outro</button>
+                      </div>
+                    </fieldset>
                   </div>
                   <div>
                     <label for="name-contact">2. Seu nome completo *</label>
