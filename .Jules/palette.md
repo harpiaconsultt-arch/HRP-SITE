@@ -1,0 +1,3 @@
+## 2025-05-14 - Skip Link and Semantic Form Controls
+**Learning:** In a Tailwind 4 environment with a large static `index.html`, adding accessibility features like skip links is best done using Tailwind's arbitrary value utilities (e.g., `bg-[#10b981]`) to maintain consistency and avoid bloating internal `<style>` blocks. Pairing semantic grouping (`fieldset`/`legend`) with explicit ARIA states (`aria-pressed`) significantly improves the experience for keyboard and screen reader users in custom form controls.
+**Action:** Use Tailwind utilities for new accessibility elements in static HTML. Ensure all custom interactive selection components communicate their state via ARIA attributes and are grouped semantically.
