@@ -1553,6 +1553,26 @@
         background-color: var(--cobre) !important;
         color: #fff !important;
       }
+      .skip-link {
+        position: fixed;
+        top: -100px;
+        left: 0;
+        background: #059669;
+        color: white;
+        padding: 8px 16px;
+        z-index: 10000;
+        transition: top 0.3s;
+        text-decoration: none;
+        font-weight: bold;
+        border-bottom-right-radius: 8px;
+      }
+      .skip-link:focus {
+        top: 0;
+      }
+      :focus-visible {
+        outline: 3px solid #059669 !important;
+        outline-offset: 2px !important;
+      }
     </style>
 
     <!-- Schema.org Markup - LocalBusiness -->
@@ -2283,6 +2303,7 @@
 
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MS53MLHS"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -2326,7 +2347,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1" style="outline: none;">
       <div id="page-home">
         <section id="hero" style="position: relative; overflow: hidden">
           <img
@@ -3274,21 +3295,21 @@
               </div>
               <div class="w-full fade-in-on-scroll">
                 <form id="contact-form">
-                  <div>
-                    <label>1. Qual serviço você precisa?</label>
-                    <div id="service-options-container">
-                      <button type="button" data-service="Vistoria de Imóvel">
+                  <fieldset style="border: none; padding: 0; margin: 0;">
+                    <legend style="color: #fff; margin-bottom: 0.5rem; font-weight: 500;">1. Qual serviço você precisa?</legend>
+                    <div id="service-options-container" role="group" aria-label="Selecione o tipo de serviço">
+                      <button type="button" data-service="Vistoria de Imóvel" aria-pressed="false">
                         Vistoria de Imóvel
                       </button>
-                      <button type="button" data-service="Laudo para Reforma">
+                      <button type="button" data-service="Laudo para Reforma" aria-pressed="false">
                         Laudo para Reforma
                       </button>
-                      <button type="button" data-service="Perícia Judicial">
+                      <button type="button" data-service="Perícia Judicial" aria-pressed="false">
                         Perícia Judicial
                       </button>
-                      <button type="button" data-service="Outro">Outro</button>
+                      <button type="button" data-service="Outro" aria-pressed="false">Outro</button>
                     </div>
-                  </div>
+                  </fieldset>
                   <div>
                     <label for="name-contact">2. Seu nome completo *</label>
                     <input
