@@ -97,6 +97,21 @@
         font-family: "Raleway", sans-serif !important;
         -webkit-font-smoothing: antialiased;
       }
+      :focus-visible {
+        outline: 2px solid #059669 !important;
+        outline-offset: 2px !important;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+      }
       html {
         line-height: 1.5;
         -webkit-text-size-adjust: 100%;
@@ -2283,11 +2298,12 @@
 
   </head>
   <body>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10000] focus:bg-[#059669] focus:text-white focus:px-4 focus:py-2 focus:rounded-md focus:shadow-lg">Pular para o conteúdo</a>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MS53MLHS"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <header id="header">
+    <header id="header" role="banner">
       <div class="max-w-7xl">
         <div class="flex">
           <a
@@ -2326,7 +2342,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1" style="outline: none;">
       <div id="page-home">
         <section id="hero" style="position: relative; overflow: hidden">
           <img
@@ -3276,17 +3292,17 @@
                 <form id="contact-form">
                   <div>
                     <label>1. Qual serviço você precisa?</label>
-                    <div id="service-options-container">
-                      <button type="button" data-service="Vistoria de Imóvel">
+                    <div id="service-options-container" role="group" aria-label="Selecione o tipo de serviço">
+                      <button type="button" data-service="Vistoria de Imóvel" aria-pressed="false">
                         Vistoria de Imóvel
                       </button>
-                      <button type="button" data-service="Laudo para Reforma">
+                      <button type="button" data-service="Laudo para Reforma" aria-pressed="false">
                         Laudo para Reforma
                       </button>
-                      <button type="button" data-service="Perícia Judicial">
+                      <button type="button" data-service="Perícia Judicial" aria-pressed="false">
                         Perícia Judicial
                       </button>
-                      <button type="button" data-service="Outro">Outro</button>
+                      <button type="button" data-service="Outro" aria-pressed="false">Outro</button>
                     </div>
                   </div>
                   <div>
