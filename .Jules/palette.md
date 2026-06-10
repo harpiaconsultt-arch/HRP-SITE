@@ -1,0 +1,3 @@
+## 2026-06-10 - Accessibility in Hybrid Static/SPA Architectures
+**Learning:** In applications that serve a large static `index.html` as the primary landing page alongside a Single Page Application (SPA), baseline accessibility features like skip links and focus indicators must be implemented in the static layer to ensure they are available immediately and across all parts of the initial user experience.
+**Action:** Prioritize implementing core accessibility utilities (skip links, focus-visible) in the global entry point of hybrid apps to ensure consistent coverage across both static and dynamic routes.
