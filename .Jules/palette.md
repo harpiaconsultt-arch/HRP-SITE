@@ -1,0 +1,3 @@
+## 2026-06-11 - Accessibility: Skip Link and Focus Indicators
+**Learning:** In hybrid projects with a static landing page and a React application, it's essential to implement core accessibility features like skip links and focus indicators directly in the static entry point (`index.html`) to ensure a consistent and accessible experience during the initial page load and for users who may not navigate deep into the React app. Using `*:focus-visible` with a high-contrast color ensures that keyboard focus is always clear without interfering with mouse user experiences.
+**Action:** Always check the primary entry point for baseline accessibility features (skip links, landmarks, focus states) before diving into framework-specific component improvements.
