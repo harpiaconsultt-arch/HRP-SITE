@@ -75,6 +75,28 @@
 
     <!-- CSS Crítico & Refatorado -->
     <style>
+      .skip-link {
+        position: fixed;
+        top: -100px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #059669;
+        color: white;
+        padding: 10px 20px;
+        z-index: 10000;
+        transition: top 0.3s;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 0 0 8px 8px;
+      }
+      .skip-link:focus {
+        top: 0;
+        outline: none;
+      }
+      *:focus-visible {
+        outline: 3px solid #059669 !important;
+        outline-offset: 2px !important;
+      }
       :root {
         --color-primary: #0a2240;
         --color-cta-green: #10b981;
@@ -2283,6 +2305,7 @@
 
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Saltar para o conteúdo</a>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MS53MLHS"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -2326,7 +2349,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1" style="outline: none;">
       <div id="page-home">
         <section id="hero" style="position: relative; overflow: hidden">
           <img
