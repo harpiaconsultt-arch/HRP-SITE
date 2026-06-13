@@ -1,0 +1,3 @@
+## 2026-06-13 - Improve Accessibility and Visibility for Keyboard Users
+**Learning:** In projects with hybrid static/React architectures, critical accessibility features like ':focus-visible' and ARIA state management must be implemented directly in the static entry point to ensure a consistent experience before the framework fully hydrates or for users on static routes. Using high-contrast focus rings (like emerald-600) ensures WCAG AA compliance.
+**Action:** Always verify focus indicators and ARIA state synchronization in static HTML/JS components to provide a baseline of accessibility that matches modern application standards.
