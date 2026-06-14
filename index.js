@@ -47,8 +47,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const btn = e.target.closest("button");
       if (btn) {
         selectedService = btn.dataset.service || "";
-        serviceContainer.querySelectorAll("button").forEach(b => b.classList.remove("selected"));
-        btn.classList.add("selected");
+        serviceContainer.querySelectorAll("button").forEach(b => {
+          const isSelected = b === btn;
+          b.classList.toggle("selected", isSelected);
+          b.setAttribute("aria-pressed", isSelected.toString());
+        });
       }
     });
 
