@@ -1,0 +1,3 @@
+## 2026-05-20 - [A11y: Semantic Grouping and Contrast]
+**Learning:** In custom selection interfaces (like button-based service pickers), using semantic <fieldset> and <legend> provides vital context for screen readers that loose labels lack. Additionally, while emerald-500 is a common brand color, it often fails WCAG AA contrast (4.5:1) on light backgrounds; emerald-600 is the minimum for accessible focus states and primary actions.
+**Action:** Wrap interactive selection groups in fieldsets/legends and use aria-pressed to communicate toggle states. Always verify brand color contrast before applying to text or icons.
