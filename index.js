@@ -161,4 +161,33 @@ document.addEventListener("DOMContentLoaded", () => {
   }, { threshold: 0.5 });
 
   counters.forEach(counter => counterObserver.observe(counter));
+
+  // 6. Mobile Menu Toggle
+  const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+  const mainNav = document.getElementById("main-nav");
+
+  if (mobileMenuBtn && mainNav) {
+    mobileMenuBtn.addEventListener("click", () => {
+      const isExpanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+      mobileMenuBtn.setAttribute("aria-expanded", !isExpanded);
+      mainNav.classList.toggle("mobile-nav-active");
+      mainNav.classList.toggle("hidden");
+
+      const icon = mobileMenuBtn.querySelector(".material-icons");
+      if (icon) {
+        icon.textContent = isExpanded ? "menu" : "close";
+      }
+    });
+
+    // Fechar menu ao clicar em um link
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenuBtn.setAttribute("aria-expanded", "false");
+        mainNav.classList.add("hidden");
+        mainNav.classList.remove("mobile-nav-active");
+        const icon = mobileMenuBtn.querySelector(".material-icons");
+        if (icon) icon.textContent = "menu";
+      });
+    });
+  }
 });
