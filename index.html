@@ -285,6 +285,7 @@
         justify-content: space-between;
         align-items: center;
         height: 5rem;
+        position: relative;
       }
       .logo-link {
         display: flex;
@@ -323,8 +324,30 @@
       header nav a:hover {
         color: #fff;
       }
+      .hidden {
+        display: none !important;
+      }
       header nav.hidden {
         display: none;
+      }
+      #main-nav.mobile-nav-active {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 5rem;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--color-surface-dark);
+        padding: 2rem;
+        gap: 1.5rem;
+        z-index: 10000;
+        overflow-y: auto;
+      }
+      #main-nav.mobile-nav-active a {
+        font-size: 1.25rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 0.75rem;
       }
       header .cta-button {
         display: inline-flex;
@@ -1313,8 +1336,9 @@
         }
       }
       @media (min-width: 768px) {
-        header nav.hidden {
-          display: flex;
+        header nav.hidden,
+        #main-nav.hidden {
+          display: flex !important;
           gap: 2rem;
         }
         header .cta-button.hidden {
@@ -2309,7 +2333,7 @@
               <span>CONSULTORIA</span>
             </div>
           </a>
-          <nav class="hidden md:flex">
+          <nav id="main-nav" class="hidden md:flex" aria-label="Menu principal">
             <a href="/#tecnologia">Tecnologia</a>
             <a href="/#servicos">Serviços</a>
             <a href="/#metodologia">Metodologia</a>
@@ -2317,6 +2341,9 @@
             <a href="/blog/">Blog</a>
             <a href="/#contato">Contato</a>
           </nav>
+          <button id="mobile-menu-btn" class="md:hidden text-white p-2" aria-label="Abrir menu" aria-expanded="false">
+            <span class="material-icons">menu</span>
+          </button>
           <div class="hidden md:flex">
             <a href="/#contato" class="cta-button track-conversion">
               CONSULTORIA TÉCNICA
