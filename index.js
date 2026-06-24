@@ -130,7 +130,36 @@ document.addEventListener("DOMContentLoaded", () => {
   setupSlider("testimonials-track", "prev-testimonial-btn", "next-testimonial-btn");
   setupSlider("homepage-blog-posts", "prev-blog-btn", "next-blog-btn", false);
 
-  // 5. Animação de Números (Counter)
+  // 5. Menu Mobile
+  const menuToggle = document.getElementById("mobile-menu-toggle");
+  const mainNav = document.getElementById("main-nav");
+
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener("click", () => {
+      const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", !isExpanded);
+      mainNav.classList.toggle("mobile-nav-active");
+      mainNav.classList.toggle("mobile-nav-hidden");
+
+      const icon = menuToggle.querySelector(".material-icons");
+      if (icon) {
+        icon.textContent = isExpanded ? "menu" : "close";
+      }
+    });
+
+    // Fecha o menu ao clicar em um link
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        menuToggle.setAttribute("aria-expanded", "false");
+        mainNav.classList.remove("mobile-nav-active");
+        mainNav.classList.add("mobile-nav-hidden");
+        const icon = menuToggle.querySelector(".material-icons");
+        if (icon) icon.textContent = "menu";
+      });
+    });
+  }
+
+  // 6. Animação de Números (Counter)
   const counters = document.querySelectorAll(".counter");
   const counterObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
