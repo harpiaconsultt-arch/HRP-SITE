@@ -258,6 +258,9 @@
       .flex-col {
         flex-direction: column;
       }
+      .hidden {
+        display: none;
+      }
       .items-center {
         align-items: center;
       }
@@ -323,7 +326,10 @@
       header nav a:hover {
         color: #fff;
       }
-      header nav.hidden {
+      .mobile-nav-hidden {
+        display: none;
+      }
+      .hidden-on-mobile {
         display: none;
       }
       header .cta-button {
@@ -1181,6 +1187,26 @@
         display: none;
       }
       @media (max-width: 768px) {
+        #header .flex {
+          justify-content: space-between !important;
+        }
+        #main-nav.mobile-nav-active {
+          display: flex !important;
+          flex-direction: column;
+          position: fixed;
+          top: 5rem;
+          left: 0;
+          width: 100%;
+          background: var(--color-surface-dark);
+          padding: 1rem;
+          z-index: 10000;
+          border-bottom: 1px solid #1e293b;
+        }
+        #main-nav.mobile-nav-active a {
+          padding: 1rem 0;
+          font-size: 1.1rem;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
         .logo-img {
           height: 50px;
         }
@@ -1313,12 +1339,12 @@
         }
       }
       @media (min-width: 768px) {
-        header nav.hidden {
-          display: flex;
+        header nav.mobile-nav-hidden {
+          display: flex !important;
           gap: 2rem;
         }
-        header .cta-button.hidden {
-          display: inline-flex;
+        header .hidden-on-mobile {
+          display: inline-flex !important;
         }
         .md\:hidden {
           display: none;
@@ -2309,7 +2335,7 @@
               <span>CONSULTORIA</span>
             </div>
           </a>
-          <nav class="hidden md:flex">
+          <nav id="main-nav" class="hidden-on-mobile md:flex">
             <a href="/#tecnologia">Tecnologia</a>
             <a href="/#servicos">Serviços</a>
             <a href="/#metodologia">Metodologia</a>
@@ -2317,7 +2343,15 @@
             <a href="/blog/">Blog</a>
             <a href="/#contato">Contato</a>
           </nav>
-          <div class="hidden md:flex">
+          <button
+            id="mobile-menu-toggle"
+            class="md:hidden text-white p-2"
+            aria-label="Menu principal"
+            aria-expanded="false"
+          >
+            <span class="material-icons">menu</span>
+          </button>
+          <div class="hidden-on-mobile md:flex">
             <a href="/#contato" class="cta-button track-conversion">
               CONSULTORIA TÉCNICA
             </a>
@@ -2326,7 +2360,7 @@
       </div>
     </header>
 
-    <main>
+    <main style="margin-top: 5rem;">
       <div id="page-home">
         <section id="hero" style="position: relative; overflow: hidden">
           <img
