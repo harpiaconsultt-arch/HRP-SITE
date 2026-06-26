@@ -1,0 +1,3 @@
+## 2026-06-26 - Mobile Menu and Skip Link Implementation
+**Learning:** Static landing pages often lack basic accessibility features like skip links and mobile menu toggles when they are in a transitional state between static HTML and a React framework. Adding a mobile menu toggle is critical for usability as hidden navigation links on mobile renders the site effectively broken for a large segment of users.
+**Action:** Always check for mobile navigation functionality in hybrid projects. Use semantic ARIA attributes (aria-expanded, aria-label) and Material Icons for clear interaction states. Ensure skip links have high z-index to overlay fixed headers.
