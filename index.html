@@ -1553,6 +1553,48 @@
         background-color: var(--cobre) !important;
         color: #fff !important;
       }
+      .skip-link {
+        position: fixed;
+        top: -100px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #059669;
+        color: white !important;
+        padding: 1rem 2rem;
+        z-index: 10000;
+        border-radius: 0 0 8px 8px;
+        font-weight: 700;
+        transition: top 0.3s;
+      }
+      .skip-link:focus {
+        top: 0;
+      }
+      :focus-visible {
+        outline: 3px solid #059669 !important;
+        outline-offset: 2px !important;
+      }
+      .mobile-nav-active {
+        display: flex !important;
+        flex-direction: column;
+        position: fixed;
+        top: 5rem;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: var(--color-surface-dark);
+        padding: 2rem;
+        gap: 1.5rem !important;
+        z-index: 10000;
+        overflow-y: auto;
+      }
+      .mobile-nav-active a {
+        font-size: 1.25rem !important;
+        padding: 1rem 0;
+        border-bottom: 1px solid #1e293b;
+      }
+      .hidden {
+        display: none !important;
+      }
     </style>
 
     <!-- Schema.org Markup - LocalBusiness -->
@@ -2283,6 +2325,7 @@
 
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MS53MLHS"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -2309,7 +2352,15 @@
               <span>CONSULTORIA</span>
             </div>
           </a>
-          <nav class="hidden md:flex">
+          <button
+            id="mobile-menu-toggle"
+            class="md:hidden flex items-center justify-center p-2 text-white"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+          >
+            <span class="material-icons">menu</span>
+          </button>
+          <nav id="main-nav" class="hidden md:flex">
             <a href="/#tecnologia">Tecnologia</a>
             <a href="/#servicos">Serviços</a>
             <a href="/#metodologia">Metodologia</a>
@@ -2326,7 +2377,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <div id="page-home">
         <section id="hero" style="position: relative; overflow: hidden">
           <img
