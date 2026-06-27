@@ -78,6 +78,7 @@
       :root {
         --color-primary: #0a2240;
         --color-cta-green: #10b981;
+        --color-cta-green-dark: #059669;
         --color-background-dark: #020617;
         --color-surface-dark: #0f172a;
         --color-background-light: #f7f8fa;
@@ -93,6 +94,17 @@
         border-style: solid;
         border-color: #e5e7eb;
       }
+      .service-selection-fieldset {
+        border: 0;
+        margin: 0;
+        padding: 0;
+      }
+      .service-selection-legend {
+        color: #fff;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        display: block;
+      }
       * {
         font-family: "Raleway", sans-serif !important;
         -webkit-font-smoothing: antialiased;
@@ -102,6 +114,22 @@
         -webkit-text-size-adjust: 100%;
         tab-size: 4;
         overflow-x: hidden;
+      }
+      .skip-link {
+        position: fixed;
+        top: -100px;
+        left: 0;
+        background: var(--color-cta-green-dark);
+        color: #fff;
+        padding: 8px 16px;
+        z-index: 10000;
+        transition: top 0.3s;
+        text-decoration: none;
+        font-weight: 700;
+        border-radius: 0 0 4px 0;
+      }
+      .skip-link:focus {
+        top: 0;
       }
       body {
         margin: 0;
@@ -2283,6 +2311,7 @@
 
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MS53MLHS"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -2326,7 +2355,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <div id="page-home">
         <section id="hero" style="position: relative; overflow: hidden">
           <img
@@ -3275,19 +3304,21 @@
               <div class="w-full fade-in-on-scroll">
                 <form id="contact-form">
                   <div>
-                    <label>1. Qual serviço você precisa?</label>
-                    <div id="service-options-container">
-                      <button type="button" data-service="Vistoria de Imóvel">
-                        Vistoria de Imóvel
-                      </button>
-                      <button type="button" data-service="Laudo para Reforma">
-                        Laudo para Reforma
-                      </button>
-                      <button type="button" data-service="Perícia Judicial">
-                        Perícia Judicial
-                      </button>
-                      <button type="button" data-service="Outro">Outro</button>
-                    </div>
+                    <fieldset class="service-selection-fieldset">
+                      <legend class="service-selection-legend">1. Qual serviço você precisa?</legend>
+                      <div id="service-options-container">
+                        <button type="button" data-service="Vistoria de Imóvel" aria-pressed="false">
+                          Vistoria de Imóvel
+                        </button>
+                        <button type="button" data-service="Laudo para Reforma" aria-pressed="false">
+                          Laudo para Reforma
+                        </button>
+                        <button type="button" data-service="Perícia Judicial" aria-pressed="false">
+                          Perícia Judicial
+                        </button>
+                        <button type="button" data-service="Outro" aria-pressed="false">Outro</button>
+                      </div>
+                    </fieldset>
                   </div>
                   <div>
                     <label for="name-contact">2. Seu nome completo *</label>
