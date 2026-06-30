@@ -1553,6 +1553,16 @@
         background-color: var(--cobre) !important;
         color: #fff !important;
       }
+      @media (max-width: 767px) {
+        .mobile-nav-active {
+          display: flex !important; flex-direction: column !important; position: fixed !important;
+          top: 5rem !important; left: 0 !important; width: 100% !important;
+          background-color: var(--color-surface-dark) !important; padding: 2rem !important;
+          gap: 1.5rem !important; border-bottom: 1px solid #1e293b !important; z-index: 10000 !important;
+        }
+      }
+      .hidden { display: none !important; }
+      @media (min-width: 768px) { #main-nav.hidden { display: flex !important; } }
     </style>
 
     <!-- Schema.org Markup - LocalBusiness -->
@@ -2309,7 +2319,15 @@
               <span>CONSULTORIA</span>
             </div>
           </a>
-          <nav class="hidden md:flex">
+          <button
+            id="mobile-menu-toggle"
+            class="md:hidden flex items-center p-2 text-white"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+          >
+            <span class="material-icons">menu</span>
+          </button>
+          <nav id="main-nav" class="hidden md:flex">
             <a href="/#tecnologia">Tecnologia</a>
             <a href="/#servicos">Serviços</a>
             <a href="/#metodologia">Metodologia</a>

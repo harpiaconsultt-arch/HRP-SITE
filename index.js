@@ -1,4 +1,39 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // 0. Mobile Menu Toggle
+  const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
+  const mainNav = document.getElementById("main-nav");
+
+  if (mobileMenuToggle && mainNav) {
+    const toggleMenu = () => {
+      const isExpanded = mobileMenuToggle.getAttribute("aria-expanded") === "true";
+      mobileMenuToggle.setAttribute("aria-expanded", !isExpanded);
+      mainNav.classList.toggle("hidden");
+      mainNav.classList.toggle("mobile-nav-active");
+
+      const icon = mobileMenuToggle.querySelector(".material-icons");
+      if (icon) {
+        icon.textContent = isExpanded ? "menu" : "close";
+      }
+    };
+
+    mobileMenuToggle.addEventListener("click", toggleMenu);
+
+    // Close menu when clicking a link
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        if (mainNav.classList.contains("mobile-nav-active")) {
+          toggleMenu();
+        }
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 768 && mobileMenuToggle.getAttribute("aria-expanded") === "true") {
+        toggleMenu();
+      }
+    });
+  }
+
   // 1. Otimização do Botão Voltar ao Topo (Sem travar o scroll)
   const backToTopBtn = document.getElementById("back-to-top-btn");
   if (backToTopBtn) {
