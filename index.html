@@ -1553,6 +1553,25 @@
         background-color: var(--cobre) !important;
         color: #fff !important;
       }
+      .skip-link {
+        position: fixed;
+        top: -100px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #059669;
+        color: white !important;
+        padding: 1rem 2rem;
+        z-index: 10000;
+        transition: top 0.3s ease;
+        font-weight: 700;
+        border-radius: 0 0 8px 8px;
+        text-decoration: none;
+      }
+      .skip-link:focus {
+        top: 0;
+        outline: 3px solid white;
+        outline-offset: -4px;
+      }
     </style>
 
     <!-- Schema.org Markup - LocalBusiness -->
@@ -2283,6 +2302,7 @@
 
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MS53MLHS"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -2326,7 +2346,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <div id="page-home">
         <section id="hero" style="position: relative; overflow: hidden">
           <img
