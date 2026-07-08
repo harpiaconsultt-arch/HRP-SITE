@@ -130,7 +130,27 @@ document.addEventListener("DOMContentLoaded", () => {
   setupSlider("testimonials-track", "prev-testimonial-btn", "next-testimonial-btn");
   setupSlider("homepage-blog-posts", "prev-blog-btn", "next-blog-btn", false);
 
-  // 5. Animação de Números (Counter)
+  // 5. Menu Mobile
+  const mobileToggle = document.getElementById("mobile-menu-toggle");
+  const mainNav = document.getElementById("main-nav");
+  if (mobileToggle && mainNav) {
+    mobileToggle.addEventListener("click", () => {
+      const expanded = mobileToggle.getAttribute("aria-expanded") === "true";
+      mobileToggle.setAttribute("aria-expanded", !expanded);
+      mainNav.classList.toggle("mobile-nav-active");
+      mainNav.classList.toggle("hidden");
+      mobileToggle.querySelector(".material-icons").textContent = expanded ? "menu" : "close";
+    });
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        if (mainNav.classList.contains("mobile-nav-active")) {
+          mobileToggle.click();
+        }
+      });
+    });
+  }
+
+  // 6. Animação de Números (Counter)
   const counters = document.querySelectorAll(".counter");
   const counterObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {
