@@ -326,6 +326,28 @@
       header nav.hidden {
         display: none;
       }
+      .hidden {
+        display: none !important;
+      }
+      @media (max-width: 767px) {
+        #main-nav.mobile-nav-active {
+          display: flex !important;
+          flex-direction: column;
+          position: fixed;
+          top: 5rem;
+          left: 0;
+          right: 0;
+          background-color: var(--color-surface-dark);
+          padding: 1.5rem;
+          border-bottom: 1px solid #1e293b;
+          z-index: 10000;
+        }
+        #main-nav.mobile-nav-active a {
+          padding: 1rem 0;
+          font-size: 1.1rem;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+      }
       header .cta-button {
         display: inline-flex;
         align-items: center;
@@ -2309,7 +2331,7 @@
               <span>CONSULTORIA</span>
             </div>
           </a>
-          <nav class="hidden md:flex">
+          <nav id="main-nav" class="hidden md:flex">
             <a href="/#tecnologia">Tecnologia</a>
             <a href="/#servicos">Serviços</a>
             <a href="/#metodologia">Metodologia</a>
@@ -2317,6 +2339,11 @@
             <a href="/blog/">Blog</a>
             <a href="/#contato">Contato</a>
           </nav>
+          <div class="md:hidden flex items-center">
+            <button id="mobile-menu-toggle" class="p-2 text-gray-300 hover:text-white" aria-label="Menu" aria-expanded="false">
+              <span class="material-icons">menu</span>
+            </button>
+          </div>
           <div class="hidden md:flex">
             <a href="/#contato" class="cta-button track-conversion">
               CONSULTORIA TÉCNICA
